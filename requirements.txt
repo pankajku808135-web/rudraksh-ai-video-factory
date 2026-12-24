@@ -1,0 +1,11 @@
+
+google-genai
+edge-tts
+moviepy==1.0.3
+Pillow
+requests
+python-dotenv
+google-api-python-client
+google-auth-oauthlib
+google-auth-httplib2
+imageio-ffmpeg
