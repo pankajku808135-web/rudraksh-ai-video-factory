@@ -1,0 +1,62 @@
+
+name: Rudraksh Daily AI Shorts
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Daily at 10:00 AM India time
+    - cron: "30 4 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rudraksh-ai-shorts
+  cancel-in-progress: false
+
+jobs:
+  create-and-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install FFmpeg and Hindi fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+
+      - name: Install Python packages
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Rudraksh AI Video Factory
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TEXT_MODEL: gemini-3.5-flash-lite
+          GEMINI_IMAGE_MODEL: gemini-2.5-flash-image
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY_STATUS: private
+          MAX_PARTS: "5"
+        run: python main.py
+
+      - name: Save generated videos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rudraksh-generated-videos
+          path: output/
+          if-no-files-found: ignore
+          retention-days: 7
+ 
