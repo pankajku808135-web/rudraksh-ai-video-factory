@@ -1,12 +1,14 @@
+
 google-genai
 edge-tts
 requests
-Pillow
-moviepy
+Pillow==9.5.0
+numpy==1.26.4
+moviepy==1.0.3
 python-dotenv
 google-api-python-client
 google-auth
 google-auth-oauthlib
 google-auth-httplib2
-imageio
+imageio==2.37.2
 imageio-ffmpeg
